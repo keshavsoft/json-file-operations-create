@@ -1,6 +1,6 @@
 {
   "name": "json-file-operations-create",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "description": "Versioned JSON file create actions for Node.js.",
   "type": "module",
   "main": "./src/index.js",
@@ -19,5 +19,8 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "author": "KeshavSoft"
+  "author": "KeshavSoft",
+  "devDependencies": {
+    "json-file-operations-read": "^1.0.0"
+  }
 }
