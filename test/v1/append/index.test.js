@@ -4,7 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { append } from "../../../src/index.js";
-import { readRows } from "../../../src/v1/file.js";
+import { readRows } from "../../../src/v2/file.js";
 
 test("append V1", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "ks-json-create-"));
