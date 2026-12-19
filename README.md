@@ -1,26 +1,62 @@
-# @keshavsoft/json-file-operations-create
+# json-file-operations-create
 
-Versioned Node.js JSON-file create actions. The package entry point is `src/index.js`; it re-exports the current implementation from `src/v1/index.js`.
+Version 3 of the create operations for JSON-array files in Node.js.
+
+[![npm version](https://img.shields.io/npm/v/json-file-operations-create)](https://www.npmjs.com/package/json-file-operations-create) [![GitHub](https://img.shields.io/badge/GitHub-KeshavSoft-181717?logo=github)](https://github.com/keshavsoft/json-file-operations-create)
 
 ## Install
 
 ```bash
-npm install @keshavsoft/json-file-operations-create
+npm install json-file-operations-create
 ```
 
-## API
+Requires Node.js 20 or newer.
+
+## Import
 
 ```js
-import { append, appendWithTimeStamp, appendWithTSToken, appendMany, prepend, insertAt } from "@keshavsoft/json-file-operations-create";
+import { append, appendWithTimeStamp } from "json-file-operations-create";
 ```
 
-Every action is an individual function. See its source file for its arguments and return value. File paths are supplied by the caller; application-specific path resolution is intentionally outside this package.
+The package root exports the V3 implementation. The explicit V3 entry is also available:
 
-## Tests
+```js
+import { append, appendWithTimeStamp } from "json-file-operations-create/v3";
+```
+
+## Example
+
+```js
+const created = await append("./data/receipts.json", { name: "Receipt A" });
+console.log("Created row:", created);
+```
+
+All operations work with a JSON file containing an array of objects. A missing file is treated as an empty array by the shared file helper. Invalid JSON and unexpected data shapes are surfaced as errors.
+
+## Exports
+
+- `append`
+- `appendWithTimeStamp`
+- `appendWithTSToken`
+- `appendMany`
+- `prepend`
+- `insertAt`
+
+## Test
 
 ```bash
 npm test
 ```
 
-Each exposed function has its own `test/v1/{function}/` fixture and test.
-# json-file-operations-create
+The V3 test runner uses readable `console.log` output and temporary JSON files; it does not use assertions.
+
+## Documentation and links
+
+- [Documentation](https://keshavsoft.github.io/json-file-operations-docs/create.html)
+- [GitHub repository](https://github.com/keshavsoft/json-file-operations-create)
+- [npm package](https://www.npmjs.com/package/json-file-operations-create)
+- [JSON File Operations documentation home](https://keshavsoft.github.io/json-file-operations-docs/)
+
+## License
+
+MIT — KeshavSoft.
